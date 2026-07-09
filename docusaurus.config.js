@@ -13,11 +13,11 @@ const config = {
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
-  url: 'https://maniac-tech.com',
+  url: process.env.DOCS_TARGET === 'maniac-tech' ? 'https://maniac-tech.com' : 'https://react-native-expo-read-sms-docs.vercel.app/',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/expo-read-sms/docs/',
-  trailingSlash: true,
+  baseUrl: process.env.DOCS_TARGET === 'maniac-tech' ? '/expo-read-sms/docs/' : '/',
+  trailingSlash: process.env.DOCS_TARGET === 'maniac-tech' ? true : undefined,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
